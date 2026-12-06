@@ -1,0 +1,507 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Diagnóstico Estratégico Fabio Caetano</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: cápsula flutuante no topo, coluna única de etapas; na etapa 4 vira 2 colunas com resumo fixo (barra inferior no mobile). */
+:root{
+  --bg:#F5F5F7; --card:#FFFFFF; --line:#EBEBEB; --ink:#1A1A1A; --muted:#6B7280;
+  --red:#E11D2E; --red-d:#C81020; --red-tint:#FFF1F2; --track:#E5E7EB; --field:#F3F3F5;
+  --ok:#15803D; --warn-bg:#FFF7E6; --warn-line:#F5D9A6; --warn-ink:#7A4B00;
+  --display:'Clash Grotesk','Space Grotesk','Inter',system-ui,sans-serif;
+  --text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.5;
+  padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto}
+
+/* topo */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);padding:10px 0 12px;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -12px -100vmax)}
+.pill{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 24px rgba(20,20,30,.06);padding:8px 16px 8px 8px}
+.pill-row{display:flex;align-items:center;gap:10px;min-width:0}
+.pill img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#222}
+.pill-name{font-family:var(--display);font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.pill-name span{color:var(--muted);font-weight:500}
+.pill-step{font-size:12px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+.prog{height:3px;border-radius:99px;background:var(--track);margin:8px 8px 4px;overflow:hidden}
+.prog i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--red),var(--red-d));border-radius:99px;transition:width .4s ease}
+
+/* estágio */
+main{padding-top:20px}
+.stage{max-width:720px;margin:0 auto}
+.stage.wide{max-width:1040px}
+.enter{animation:rise .38s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.enter{animation:none}.prog i{transition:none}}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:24px}
+.badge{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:600;font-family:var(--display)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,6.2vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:52ch;text-wrap:pretty}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 2px 14px rgba(20,20,30,.04);padding:22px}
+.card+.card{margin-top:16px}
+@media (min-width:640px){.card{padding:30px}}
+h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0;letter-spacing:-.01em}
+
+/* campos */
+.fields{display:grid;gap:16px}
+label.l{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+label.l small{color:var(--muted);font-weight:400}
+.in{width:100%;background:var(--field);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;font-weight:500}
+.in::placeholder{color:#9CA3AF;font-weight:400}
+.in.bad{border-color:var(--red);background:var(--red-tint)}
+.grp{margin-top:24px}
+.grp>.l{margin-bottom:10px}
+.opts{display:grid;gap:10px}
+@media (min-width:640px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#D4D4D8}
+.opt.on{border-color:var(--red);background:var(--red-tint)}
+.opt .t{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.opt .d{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+.opt .tag{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.opt .ck{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #C9CBD1;display:grid;place-items:center;margin-top:1px;background:#fff}
+.opt.sq .ck{border-radius:7px}
+.opt.on .ck{background:var(--red);border-color:var(--red)}
+.opt .ck svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3;opacity:0}
+.opt.on .ck svg{opacity:1}
+.opt .body{min-width:0;flex:1}
+.outro{margin-top:10px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:15px 26px;font-family:var(--display);font-weight:600;font-size:16px;text-decoration:none;transition:transform .12s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.red{color:#fff;background:linear-gradient(135deg,var(--red),var(--red-d));box-shadow:0 8px 22px rgba(225,29,46,.28)}
+.btn.red:hover{box-shadow:0 10px 28px rgba(225,29,46,.38)}
+.btn.white{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.white:hover{background:#FAFAFA}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.nav .btn.red{flex:1;max-width:260px;margin-left:auto}
+.err{color:var(--red-d);font-size:14px;font-weight:500;margin-top:16px;min-height:0}
+.err:empty{display:none}
+.err.hint{color:var(--muted);font-weight:400}
+
+/* calculadora */
+.grid4{display:grid;gap:20px}
+@media (min-width:900px){.grid4{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 112px)}}
+.presets{display:grid;gap:10px;margin:18px 0 6px}
+@media (min-width:640px){.presets{grid-template-columns:repeat(3,1fr)}}
+.preset{text-align:left;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--card);transition:border-color .15s,background .15s}
+.preset:hover{border-color:#D4D4D8}
+.preset.on{border-color:var(--red);background:var(--red-tint)}
+.preset b{display:block;font-family:var(--display);font-size:16px}
+.preset em{display:block;font-style:normal;font-family:var(--display);font-weight:600;color:var(--red-d);font-size:18px;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.preset span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.item{padding:18px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.irow{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.iname{min-width:0;flex:1 1 160px}
+.iname b{display:block;font-size:15px;font-weight:600}
+.iname span{display:block;font-size:13px;color:var(--muted)}
+.ctl{display:flex;align-items:center;gap:6px;flex:none}
+.ctl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1;display:grid;place-items:center}
+.ctl button:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+.ctl button:disabled{opacity:.35;cursor:not-allowed}
+.ctl output{min-width:34px;text-align:center;font-family:var(--display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.isub{min-width:72px;text-align:right;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:8px 0 0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--red) var(--p,0%),var(--track) var(--p,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--track)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--red);margin-top:-10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--red);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.tog{display:flex;align-items:center;gap:14px;justify-content:space-between;width:100%;text-align:left;border-top:1px solid var(--line);padding:18px 0 4px}
+.sw{flex:none;width:48px;height:28px;border-radius:99px;background:var(--track);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
+.tog[aria-checked=true] .sw{background:var(--red)}
+.tog[aria-checked=true] .sw::after{transform:translateX(20px)}
+.scope-h{font-size:14px;font-weight:600;margin:18px 0 10px;color:var(--ink)}
+.scope-h:first-of-type{margin-top:16px}
+.price{font-family:var(--display);font-weight:600;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* resumo */
+.sum h2{margin-bottom:12px}
+.lines{display:grid;gap:8px;font-size:14px;margin:0 0 16px;padding:0;list-style:none}
+.lines li{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
+.lines li span:first-child{color:var(--muted);min-width:0}
+.lines li span:last-child{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.lines .empty{color:var(--muted)}
+.tot{border-top:1px solid var(--line);padding-top:14px}
+.tot small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+.tot strong{display:block;font-family:var(--display);font-weight:700;font-size:38px;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.mcap{font-size:12.5px;color:var(--muted);font-weight:500;margin:14px 0 -6px;font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:99px;background:var(--track);overflow:hidden;margin:14px 0 6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red-d));border-radius:99px;transition:width .3s ease}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.note{margin-top:14px;border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.45}
+.note.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink)}
+.note.min{background:var(--field);color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
+.bar .bt{flex:1;min-width:0}
+.bar .bt small{display:block;font-size:11.5px;color:var(--muted)}
+.bar .bt strong{font-family:var(--display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.bar .meter{margin:4px 0 0;height:4px}
+.bar .btn{padding:13px 22px}
+@media (min-width:900px){.bar{display:none}}
+@media (max-width:899px){.has-bar{padding-bottom:96px}.has-bar .nav .btn.red{display:none}.has-bar .nav .btn.white{margin-right:auto}}
+
+/* diagnóstico */
+.who{display:grid;gap:4px;font-size:14.5px}
+.who b{font-weight:600}
+.who div{display:flex;gap:8px;flex-wrap:wrap}
+.who div span:first-child{color:var(--muted);min-width:96px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.chip.red{background:var(--red-tint);border-color:#F9C7CC;color:var(--red-d)}
+.sec{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.sec h2{margin-bottom:12px}
+.rec{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.rec:first-of-type{border-top:0;padding-top:2px}
+.rec i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red-tint);color:var(--red-d);display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:700;font-size:14px}
+.rec b{display:block;font-size:14px}
+.rec p{margin:2px 0 0;color:var(--muted);font-size:14.5px;text-wrap:pretty}
+.invest{background:var(--ink);color:#fff;border-radius:22px;padding:22px;margin-top:26px}
+.invest small{display:block;opacity:.7;font-size:13px}
+.invest strong{display:block;font-family:var(--display);font-weight:700;font-size:clamp(38px,9vw,52px);letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.invest .brk{margin-top:8px;font-size:13px;opacity:.75}
+.invest .note{background:rgba(255,255,255,.1);border:0;color:#fff}
+.actions{display:grid;gap:12px;margin-top:22px}
+.sec-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:4px}
+.link{font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:10px 12px;border-radius:999px}
+.link:hover{color:var(--ink)}
+.mail{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.mail b{color:var(--ink);font-weight:500;user-select:all}
+details.raw{margin-top:14px;font-size:13px;color:var(--muted)}
+details.raw summary{cursor:pointer;text-align:center}
+details.raw textarea{width:100%;height:170px;margin-top:10px;border-radius:16px;border:1px solid var(--line);background:var(--field);padding:12px;font-size:13px;line-height:1.5;resize:vertical}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px}
+</style>
+
+<div class="top"><div class="pill">
+  <div class="pill-row">
+    <img alt="" src="data:image/jpeg;base64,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">
+    <div class="pill-name">Fabio Caetano <span>— Diagnóstico Estratégico</span></div>
+    <div class="pill-step" id="pstep"></div>
+  </div>
+  <div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="5" id="prog"><i id="progi"></i></div>
+</div></div>
+
+<main class="wrap"><div id="stage" class="stage"></div></main>
+<div id="bar" class="bar" hidden></div>
+
+<script>
+(function(){
+var WA='5511945177757', MAIL='fabiocaetanosocialmedia@gmail.com', CAP=3000, MIN=30;
+
+var SEGS=[
+ {id:'saude',t:'Clínica Médica / Odontológica / Oncológica',tag:'Saúde'},
+ {id:'contab',t:'Contabilidade / Advocacia / Consultoria',tag:'Serviços profissionais'},
+ {id:'tech',t:'Tecnologia / SaaS / Startup',tag:'Tecnologia'},
+ {id:'comercio',t:'Comércio Local / E-commerce',tag:'Varejo'},
+ {id:'servicos',t:'Serviços / Infoproduto / Personal Brand',tag:'Marca pessoal'},
+ {id:'outro',t:'Outro (descreva o seu segmento)',tag:'Você digita abaixo'}
+];
+var SEGDATA={
+ saude:{linha:'Educação em saúde com responsabilidade: carrosséis que explicam procedimentos e tiram dúvidas frequentes, Reels de bastidor com equipe e estrutura, sempre dentro das normas do conselho profissional (CFM/CFO).',formato:'Carrosséis educativos + Reels de bastidor'},
+ contab:{linha:'Autoridade técnica traduzida: carrosséis que simplificam prazos, mudanças de legislação e erros comuns do cliente, com casos reais anonimizados e linguagem direta.',formato:'Carrosséis de autoridade + Reels curtos de dica'},
+ tech:{linha:'Produto em uso: demonstrações curtas, comparativos, cases com números e novidades de versão, com identidade visual consistente entre site, anúncios e redes.',formato:'Reels de demonstração + carrosséis de case'},
+ comercio:{linha:'Vitrine em movimento: lançamentos, ofertas com prazo, bastidores da loja e prova social de clientes, com Stories diários e Reels de produto.',formato:'Reels de produto + Stories de oferta'},
+ servicos:{linha:'Marca pessoal com rosto: bastidores, opinião, método e depoimentos, alternando conteúdo que atrai (Reels) com conteúdo que convence (carrosséis).',formato:'Reels com fala direta + carrosséis de método'},
+ outro:{linha:'Linha editorial sob medida: três pilares de conteúdo (educar, provar e vender) definidos a partir do seu público e do que ele mais pergunta.',formato:'Carrosséis + Reels curtos'}
+};
+var DES=[
+ {id:'visual',t:'Visual amador que não passa autoridade',s:'Visual',r:'Padronização visual primeiro: template de feed, paleta e tipografia definidos para transmitir autoridade já nos primeiros posts.'},
+ {id:'const',t:'Falta de constância nas publicações',s:'Constância',r:'Cadência fixa: calendário mensal fechado e produção em lote, para publicar sem depender de inspiração.'},
+ {id:'conv',t:'Perfil bonito/ativo, mas que não gera clientes nem vendas',s:'Conversão',r:'Conteúdo com função de venda: pilares ligados à jornada (atrair, educar, converter) e chamada para ação clara em cada peça.'},
+ {id:'tempo',t:'Falta de tempo para planejar e produzir conteúdo',s:'Tempo',r:'Operação delegada: pauta e aprovação em um único ciclo por mês. Você envia o material bruto e a arte sai pronta.'},
+ {id:'alcance',t:'Baixo alcance em Reels e vídeos curtos',s:'Alcance',r:'Reels como motor de alcance: gancho nos 3 primeiros segundos, legenda em tela e capa padronizada que reforça a marca.'},
+ {id:'posic',t:'Posicionamento confuso ou marca desatualizada',s:'Posicionamento',r:'Reposicionamento antes do volume: definir promessa, público e tom de voz antes de produzir novos conteúdos.'}
+];
+var SEGC={saude:'Educação em saúde com responsabilidade (carrosséis, bastidores e dúvidas frequentes, dentro das normas do conselho)',contab:'Autoridade técnica traduzida (prazos, legislação e erros comuns em carrosséis)',tech:'Produto em uso (demonstrações curtas, comparativos e cases com números)',comercio:'Vitrine em movimento (lançamentos, ofertas, bastidores e prova social)',servicos:'Marca pessoal com rosto (bastidores, opinião, método e depoimentos)',outro:'Pilares sob medida: educar, provar e vender'};
+var DESC={visual:'Padronizar o visual (template, paleta e tipografia) para passar autoridade',const:'Cadência fixa com calendário mensal e produção em lote',conv:'Conteúdo ligado à jornada de venda, com chamada para ação em cada peça',tempo:'Operação delegada: pauta e aprovação em um ciclo mensal',alcance:'Reels como motor de alcance (gancho, legenda em tela e capa padrão)',posic:'Definir promessa, público e tom de voz antes de produzir volume'};
+var SVC=[
+ {id:'social',t:'Social Media Mensal',d:'Posts, Carrosséis, Reels e Stories'},
+ {id:'branding',t:'Branding',d:'Criação de Identidade Visual do zero'},
+ {id:'rebrand',t:'Rebrand',d:'Reposicionamento e modernização de marca existente'},
+ {id:'criativos',t:'Criativos de Alta Conversão',d:'Peças para Tráfego Pago'}
+];
+var ITEMS=[
+ {k:'posts',n:'Posts Estáticos (Feed)',sub:'',p:50,max:16},
+ {k:'carrosseis',n:'Carrosséis Estratégicos',sub:'até 8 slides',p:100,max:8},
+ {k:'reels',n:'Reels',sub:'edição dinâmica + capa',p:150,max:6},
+ {k:'stories',n:'Stories',sub:'design / sequências',p:30,max:10}
+];
+var EST=200;
+var CREA={n:'Criativos de Alta Conversão',sub:'peças para tráfego pago',p:80,max:20}; /* preço por criativo: ajuste aqui */
+var PRESETS=[
+ {id:'ess',n:'Essencial',q:{posts:4,carrosseis:2,reels:2,stories:4},est:false,d:'4 posts · 2 carrosséis · 2 reels · 4 stories'},
+ {id:'cre',n:'Crescimento',q:{posts:8,carrosseis:4,reels:4,stories:6},est:true,d:'8 posts · 4 carrosséis · 4 reels · 6 stories + estratégia'},
+ {id:'aut',n:'Autoridade Máxima',q:{posts:16,carrosseis:8,reels:6,stories:10},est:true,d:'16 posts · 8 carrosséis · 6 reels · 10 stories + estratégia'}
+];
+var CLOSED=[
+ {id:'ess',n:'Identidade Visual Essencial',d:'Logo, paleta, tipografia e guia rápido de uso',p:1200},
+ {id:'full',n:'Branding / Rebrand Completo',d:'Identidade completa, manual de marca e aplicações',p:2500}
+];
+
+var S={step:1,nome:'',empresa:'',insta:'',seg:null,segOutro:'',des:[],svc:[],
+  qty:{posts:0,carrosseis:0,reels:0,stories:0},est:false,touched:false,crea:0,touchedC:false,scope:{branding:'ess',rebrand:'ess'}};
+
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var brl=function(n){return 'R$ '+n.toLocaleString('pt-BR')};
+var CK='<span class="ck"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+/* ---------- cálculo ---------- */
+function hasSocial(){return S.svc.indexOf('social')>-1}
+function hasCrea(){return S.svc.indexOf('criativos')>-1}
+function hasCalc(){return hasSocial()||hasCrea()}
+function socialSub(){if(!hasSocial())return 0;var t=0;ITEMS.forEach(function(i){t+=S.qty[i.k]*i.p});return t+(S.est?EST:0)}
+function creaSub(){return hasCrea()?S.crea*CREA.p:0}
+function calcSub(){return socialSub()+creaSub()}
+function closedList(){var o=[];['branding','rebrand'].forEach(function(id){if(S.svc.indexOf(id)>-1){var c=CLOSED.filter(function(x){return x.id===S.scope[id]})[0];o.push({svc:id,name:(id==='branding'?'Branding':'Rebrand')+': '+c.n,p:c.p})}});return o}
+function closedSub(){return closedList().reduce(function(a,c){return a+c.p},0)}
+function total(){return calcSub()+closedSub()}
+function calcName(){var s=S.svc.indexOf('social')>-1,c=S.svc.indexOf('criativos')>-1;return s&&c?'Social Media + Criativos':c?'Criativos de Alta Conversão':'Social Media Mensal'}
+function pieces(){var n=0;if(hasSocial())ITEMS.forEach(function(i){n+=S.qty[i.k]});if(hasCrea())n+=S.crea;return n}
+function segLabel(){var s=SEGS.filter(function(x){return x.id===S.seg})[0];if(!s)return '';return S.seg==='outro'?'Outro'+(S.segOutro.trim()?': '+S.segOutro.trim():''):s.t}
+
+/* ---------- resumo ---------- */
+function sumLines(){
+  var h='';
+  if(hasSocial()){ITEMS.forEach(function(i){var q=S.qty[i.k];if(q>0)h+='<li><span>'+q+' × '+i.n+'</span><span>'+brl(q*i.p)+'</span></li>'});
+    if(S.est)h+='<li><span>Estratégia &amp; Calendário Editorial</span><span>'+brl(EST)+'</span></li>'}
+  if(hasCrea()&&S.crea>0)h+='<li><span>'+S.crea+' × '+CREA.n+'</span><span>'+brl(creaSub())+'</span></li>';
+  closedList().forEach(function(c){h+='<li><span>'+c.name+'</span><span>'+brl(c.p)+'</span></li>'});
+  return h||'<li class="empty">Nenhum item selecionado ainda.</li>';
+}
+function noteHTML(t){
+  if(t>CAP)return '<div class="note warn">Projeto de alta demanda (acima de R$ 3.000) — vamos montar uma proposta sob medida no WhatsApp.</div>';
+  if(t<MIN)return '<div class="note min">O valor mínimo de projeto é '+brl(MIN)+'. Adicione itens para continuar.</div>';
+  return '';
+}
+function brkText(){var p=[];if(socialSub())p.push('Social Media: '+brl(socialSub())+'/mês');if(creaSub())p.push('Criativos: '+brl(creaSub())+'/mês');if(closedSub())p.push('Marca: '+brl(closedSub())+' (projeto)');return p.join(' · ')}
+/* o teto de R$ 3.000 vale só para o pacote mensal de Social Media; a soma total pode passar dele */
+function meterInfo(){return hasSocial()?{v:socialSub(),l:'Pacote mensal de Social Media'}:{v:total(),l:'Investimento estimado'}}
+function sumHTML(){
+  var t=total(),m=meterInfo(),pct=Math.min(100,m.v/CAP*100);
+  return '<h2>Resumo do escopo</h2><ul class="lines">'+sumLines()+'</ul>'+
+  '<div class="tot"><small>Investimento estimado</small><strong>'+brl(t)+'</strong></div>'+
+  '<div class="mcap">'+m.l+': '+brl(m.v)+' de '+brl(CAP)+'</div><div class="meter"><i style="width:'+pct+'%"></i></div><div class="ticks"><span>R$ 0</span><span>R$ 1.500</span><span>R$ 3.000</span></div>'+noteHTML(t);
+}
+function barHTML(){
+  var t=total(),m=meterInfo(),pct=Math.min(100,m.v/CAP*100);
+  return '<div class="bt"><small>Investimento estimado'+(t>CAP?' · proposta sob medida':'')+'</small><strong>'+brl(t)+'</strong><div class="meter"><i style="width:'+pct+'%"></i></div></div><button class="btn red" data-act="next">Continuar →</button>';
+}
+
+/* ---------- telas ---------- */
+function head(badge,title,sub){return '<div class="head"><span class="badge">'+badge+'</span><h1>'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div>'}
+function nav(back,label,dis){return '<div class="err'+(dis?' hint':'')+'" id="err" role="alert">'+(dis?'Selecione pelo menos uma opção para continuar.':'')+'</div><div class="nav">'+(back?'<button class="btn white" data-act="back">← Voltar</button>':'<span></span>')+'<button class="btn red" data-act="next"'+(dis?' disabled aria-disabled="true"':'')+'>'+(label||'Continuar →')+'</button></div>'}
+
+function s1(){
+  var h=head('Etapa 1 de 5','Vamos começar pelo seu negócio','Leva menos de 2 minutos. No final você recebe um diagnóstico com recomendações sob medida.');
+  h+='<div class="card"><div class="fields">'+
+   '<div><label class="l" for="f-nome">Nome do responsável</label><input class="in" id="f-nome" data-f="nome" autocomplete="name" placeholder="Como posso te chamar?" value="'+esc(S.nome)+'"></div>'+
+   '<div><label class="l" for="f-emp">Nome da empresa ou marca</label><input class="in" id="f-emp" data-f="empresa" autocomplete="organization" placeholder="Ex.: Clínica Aurora" value="'+esc(S.empresa)+'"></div>'+
+   '<div><label class="l" for="f-ig">@ do Instagram ou site atual <small>(opcional)</small></label><input class="in" id="f-ig" data-f="insta" autocapitalize="none" placeholder="@suamarca ou www.seusite.com.br" value="'+esc(S.insta)+'"></div></div>'+
+   '<div class="grp"><div class="l" style="font-size:14px;font-weight:500">Segmento de atuação</div><div class="opts two">';
+  SEGS.forEach(function(s){h+='<button type="button" class="opt'+(S.seg===s.id?' on':'')+'" data-act="seg" data-v="'+s.id+'" aria-pressed="'+(S.seg===s.id)+'">'+CK+'<span class="body"><span class="t">'+s.t+'</span><span class="tag">'+s.tag+'</span></span></button>'});
+  h+='</div><div class="outro" id="outro"'+(S.seg==='outro'?'':' hidden')+'><label class="l" for="f-outro">Qual é o seu segmento?</label><input class="in" id="f-outro" data-f="segOutro" maxlength="60" placeholder="Ex.: Escola de idiomas" value="'+esc(S.segOutro)+'"></div></div>'+nav(false)+'</div>';
+  return h;
+}
+function s2(){
+  var h=head('Etapa 2 de 5','Onde está o gargalo hoje?','Marque tudo o que faz sentido para o seu perfil. Pode escolher mais de uma opção.');
+  h+='<div class="card"><div class="opts">';
+  DES.forEach(function(d){var on=S.des.indexOf(d.id)>-1;h+='<button type="button" class="opt sq'+(on?' on':'')+'" data-act="des" data-v="'+d.id+'" aria-pressed="'+on+'">'+CK+'<span class="body"><span class="t">'+d.t+'</span></span></button>'});
+  return h+'</div>'+nav(true,null,!S.des.length)+'</div>';
+}
+function s3(){
+  var h=head('Etapa 3 de 5','Qual serviço você precisa agora?','Escolha um ou combine mais de um. Na próxima etapa você ajusta o escopo.');
+  h+='<div class="card"><div class="opts">';
+  SVC.forEach(function(d){var on=S.svc.indexOf(d.id)>-1;h+='<button type="button" class="opt sq'+(on?' on':'')+'" data-act="svc" data-v="'+d.id+'" aria-pressed="'+on+'">'+CK+'<span class="body"><span class="t">'+d.t+'</span><span class="d">'+d.d+'</span></span></button>'});
+  return h+'</div>'+nav(true)+'</div>';
+}
+function s4(){
+  var h=head('Calculadora','Monte o seu escopo','Ajuste as quantidades e veja o investimento estimado em tempo real. Mínimo de R$ 30. O teto de R$ 3.000 vale para o pacote mensal de Social Media.');
+  h+='<div class="grid4"><div>';
+  if(hasSocial()){
+    h+='<div class="card"><h2>Social Media Mensal</h2><div class="presets">';
+    PRESETS.forEach(function(p){h+='<button type="button" class="preset" data-act="preset" data-v="'+p.id+'" id="pr-'+p.id+'"><b>'+p.n+'</b><em>'+brl(presetPrice(p))+'/mês</em><span>'+p.d+'</span></button>'});
+    h+='</div><div>';
+    ITEMS.forEach(function(i){
+      h+='<div class="item"><div class="irow"><div class="iname"><b>'+i.n+'</b><span>'+brl(i.p)+'/un'+(i.sub?' · '+i.sub:'')+' · máx. '+i.max+'/mês</span></div>'+
+      '<div class="ctl"><button type="button" data-act="dec" data-v="'+i.k+'" id="d-'+i.k+'" aria-label="Diminuir '+i.n+'">−</button><output id="q-'+i.k+'" aria-live="polite">0</output><button type="button" data-act="inc" data-v="'+i.k+'" id="i-'+i.k+'" aria-label="Aumentar '+i.n+'">+</button></div>'+
+      '<div class="isub" id="t-'+i.k+'"></div></div>'+
+      '<input type="range" id="s-'+i.k+'" data-r="'+i.k+'" min="0" max="'+i.max+'" step="1" value="0" aria-label="'+i.n+'"></div>';
+    });
+    h+='<button type="button" class="tog" id="tog" role="switch" aria-checked="false" data-act="est"><span><b style="font-size:15px">Incluir Estratégia &amp; Calendário Editorial</b><span style="display:block;font-size:13px;color:var(--muted)">+ '+brl(EST)+'/mês · pautas, pilares e calendário mensal</span></span><span class="sw"></span></button></div></div>';
+  }
+  if(hasCrea()){
+    h+='<div class="card"><h2>'+CREA.n+'</h2><p class="sub" style="margin-top:6px;font-size:14px">Peças pensadas para tráfego pago, com foco em clique e conversão.</p>'+
+    '<div class="item"><div class="irow"><div class="iname"><b>Criativos</b><span>'+brl(CREA.p)+'/un · '+CREA.sub+' · máx. '+CREA.max+'/mês</span></div>'+
+    '<div class="ctl"><button type="button" data-act="cdec" id="dc" aria-label="Diminuir criativos">−</button><output id="qc" aria-live="polite">0</output><button type="button" data-act="cinc" id="ic" aria-label="Aumentar criativos">+</button></div>'+
+    '<div class="isub" id="tc"></div></div><input type="range" id="sc" data-r="crea" min="0" max="'+CREA.max+'" step="1" value="0" aria-label="Quantidade de criativos"></div></div>';
+  }
+  var cl=['branding','rebrand'].filter(function(id){return S.svc.indexOf(id)>-1});
+  if(cl.length){
+    h+='<div class="card"><h2>Escopo fechado</h2><p class="sub" style="margin-top:6px;font-size:14px">Valores por projeto. Podem somar ao pacote mensal sem limite de teto.</p>';
+    cl.forEach(function(id){
+      h+='<div class="scope-h">'+(id==='branding'?'Branding':'Rebrand')+'</div><div class="opts">';
+      CLOSED.forEach(function(c){var on=S.scope[id]===c.id;h+='<button type="button" class="opt'+(on?' on':'')+'" data-act="scope" data-v="'+id+':'+c.id+'" aria-pressed="'+on+'">'+CK+'<span class="body"><span class="t">'+c.n+'</span><span class="d">'+c.d+'</span></span><span class="price">'+brl(c.p)+'</span></button>'});
+      h+='</div>';
+    });
+    h+='</div>';
+  }
+  h+='<div class="err" id="err" role="alert"></div><div class="nav"><button class="btn white" data-act="back">← Voltar</button><button class="btn red" data-act="next">Continuar →</button></div></div>'+
+     '<aside class="aside"><div class="card sum" id="sum"></div></aside></div>';
+  return h;
+}
+function presetPrice(p){var t=0;ITEMS.forEach(function(i){t+=p.q[i.k]*i.p});return t+(p.est?EST:0)}
+
+function freqText(){var n=pieces();if(!hasCalc()||!n)return 'Definida na proposta';return n+' peças por mês (cerca de '+Math.max(1,Math.round(n/4.3))+' por semana)'}
+function recs(){
+  var out=[],sd=SEGDATA[S.seg]||SEGDATA.outro;
+  out.push({t:'Linha editorial',p:sd.linha,c:SEGC[S.seg]||SEGC.outro});
+  S.des.slice(0,2).forEach(function(id){var d=DES.filter(function(x){return x.id===id})[0];out.push({t:'Prioridade: '+d.s,p:d.r,c:DESC[id]})});
+  if(out.length<3){
+    if(hasCalc()&&pieces())out.push({t:'Frequência sugerida',p:'Com o escopo escolhido, o ritmo é de '+freqText()+', distribuído em um calendário fechado no início de cada mês.',c:'Ritmo de '+freqText()});
+    else out.push({t:'Entrega em projeto',p:'Identidade desenvolvida em projeto fechado, com manual de marca e aplicação no perfil antes de iniciar a rotina de publicações.',c:'Identidade em projeto fechado, com manual de marca'});
+  }
+  return out.slice(0,3);
+}
+function scopeLines(){
+  var l=[];
+  if(hasSocial()){ITEMS.forEach(function(i){if(S.qty[i.k]>0)l.push([i.n,S.qty[i.k]+' por mês'])});if(S.est)l.push(['Estratégia & Calendário Editorial','Incluído'])}
+  if(hasCrea()&&S.crea>0)l.push([CREA.n,S.crea+' por mês']);
+  closedList().forEach(function(c){l.push([c.name,'Projeto fechado'])});
+  return l;
+}
+function buildMsg(b){
+  var B=function(t){return b?'*'+t+'*':t},t=total(),L=[],sd=SEGDATA[S.seg]||SEGDATA.outro;
+  L.push('Olá, Fabio! Acabei de fazer o Diagnóstico Estratégico no seu portfólio.','');
+  L.push(B('Responsável:')+' '+S.nome.trim(),B('Empresa/Marca:')+' '+S.empresa.trim());
+  if(S.insta.trim())L.push(B('Instagram/Site:')+' '+S.insta.trim());
+  L.push(B('Segmento:')+' '+segLabel(),'');
+  L.push(B('Principais desafios:'));
+  S.des.forEach(function(id){L.push('- '+DES.filter(function(x){return x.id===id})[0].t)});
+  L.push('',B('Serviços de interesse:'));
+  S.svc.forEach(function(id){L.push('- '+SVC.filter(function(x){return x.id===id})[0].t)});
+  L.push('',B('Escopo detalhado:'));
+  if(hasSocial()){ITEMS.forEach(function(i){L.push('- '+i.n+': '+S.qty[i.k]+' por mês')});L.push('- Estratégia & Calendário Editorial: '+(S.est?'Sim (+ '+brl(EST)+'/mês)':'Não'))}
+  if(hasCrea())L.push('- '+CREA.n+': '+S.crea+' por mês ('+brl(creaSub())+'/mês)');
+  closedList().forEach(function(c){L.push('- '+c.name+' ('+brl(c.p)+')')});
+  L.push('',B('Diagnóstico gerado (resumo):'));
+  recs().forEach(function(r,i){L.push((i+1)+'. '+r.t+': '+r.c)});
+  L.push('- Formato prioritário: '+sd.formato,'- Frequência: '+freqText());
+  L.push('',B('Valor estimado:')+' '+brl(t));
+  if(calcSub()&&closedSub())L.push('(Mensal: '+brl(calcSub())+' · Projeto: '+brl(closedSub())+')');
+  else if(calcSub())L.push('(valor mensal)');
+  if(t>CAP)L.push('Projeto acima de R$ 3.000: quero uma proposta sob medida.');
+  return L.join('\n');
+}
+function s5(){
+  var t=total(),sd=SEGDATA[S.seg]||SEGDATA.outro,m=buildMsg(true);
+  var h=head('Diagnóstico','Seu diagnóstico personalizado','Com base no seu segmento, nos desafios e no escopo que você montou.');
+  h+='<div class="card"><div class="who">'+
+   '<div><span>Responsável</span><b>'+esc(S.nome.trim())+'</b></div><div><span>Empresa/Marca</span><b>'+esc(S.empresa.trim())+'</b></div>'+
+   (S.insta.trim()?'<div><span>Instagram/Site</span><b>'+esc(S.insta.trim())+'</b></div>':'')+
+   '<div><span>Segmento</span><b>'+esc(segLabel())+'</b></div></div>'+
+   '<div class="sec"><h2>Prioridades identificadas</h2><div class="chips">'+S.des.map(function(id){return '<span class="chip red">'+DES.filter(function(x){return x.id===id})[0].t+'</span>'}).join('')+'</div></div>'+
+   '<div class="sec"><h2>Recomendações sob medida</h2>'+recs().map(function(r,i){return '<div class="rec"><i>'+(i+1)+'</i><div><b>'+r.t+'</b><p>'+esc(r.p)+'</p></div></div>'}).join('')+
+   '<div class="chips"><span class="chip">Formato prioritário: '+sd.formato+'</span><span class="chip">Frequência: '+freqText()+'</span></div></div>'+
+   '<div class="sec"><h2>Escopo calculado</h2><ul class="lines" style="margin-bottom:0">'+scopeLines().map(function(x){return '<li><span>'+x[0]+'</span><span>'+x[1]+'</span></li>'}).join('')+'</ul></div>'+
+   '<div class="invest"><small>Investimento estimado</small><strong>'+brl(t)+'</strong><div class="brk">'+brkText()+'</div>'+(t>CAP?'<div class="note">Projeto de alta demanda (acima de R$ 3.000) — vamos montar uma proposta sob medida no WhatsApp.</div>':'')+'</div>'+
+   '<div class="actions"><a class="btn red block" id="wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(m)+'">Enviar Diagnóstico no WhatsApp →</a>'+
+   '<div class="sec-actions"><button class="link" data-act="copy" id="copy">Copiar resumo do diagnóstico</button>'+
+   '<a class="link" href="mailto:'+MAIL+'?subject='+encodeURIComponent('Diagnóstico Estratégico — '+S.empresa.trim())+'&body='+encodeURIComponent(buildMsg(false))+'">Enviar por e-mail</a></div>'+
+   '<div class="mail">E-mail: <b>'+MAIL+'</b></div></div>'+
+   '<details class="raw"><summary>Ver texto do resumo</summary><textarea id="raw" readonly>'+esc(buildMsg(false))+'</textarea></details>'+
+   '<div class="nav" style="margin-top:18px"><button class="btn white" data-act="back">← Ajustar escopo</button><span></span></div></div>'+
+   '<p class="foot">Estimativa inicial. Valores finais confirmados na proposta.</p>';
+  return h;
+}
+
+/* ---------- render ---------- */
+function render(anim){
+  var st=$('#stage'),bar=$('#bar'),f=[s1,s2,s3,s4,s5][S.step-1];
+  if(S.step===4){
+    if(hasSocial()&&!S.touched&&ITEMS.every(function(i){return S.qty[i.k]===0})){var p=PRESETS[0];ITEMS.forEach(function(i){S.qty[i.k]=p.q[i.k]});S.est=p.est}
+    if(hasCrea()&&!S.touchedC&&S.crea===0)S.crea=4;
+  }
+  st.className='stage'+(S.step===4?' wide has-bar':'')+(anim?' enter':'');
+  st.innerHTML=f();
+  bar.hidden=S.step!==4;
+  $('#pstep').textContent=S.step+' / 5';
+  $('#progi').style.width=(S.step/5*100)+'%';
+  $('#prog').setAttribute('aria-valuenow',S.step);
+  if(S.step===4)updateCalc();
+  if(anim)window.scrollTo({top:0,behavior:'auto'});
+}
+function updateCalc(){
+  if(hasSocial()){
+    ITEMS.forEach(function(i){var q=S.qty[i.k],s=$('#s-'+i.k);
+      $('#q-'+i.k).textContent=q;s.value=q;s.style.setProperty('--p',(q/i.max*100)+'%');
+      $('#t-'+i.k).textContent=brl(q*i.p);$('#d-'+i.k).disabled=q<=0;$('#i-'+i.k).disabled=q>=i.max});
+    $('#tog').setAttribute('aria-checked',S.est);
+    PRESETS.forEach(function(p){var on=p.est===S.est&&ITEMS.every(function(i){return S.qty[i.k]===p.q[i.k]});$('#pr-'+p.id).classList.toggle('on',on)});
+  }
+  if(hasCrea()){var c=S.crea,sc=$('#sc');$('#qc').textContent=c;sc.value=c;sc.style.setProperty('--p',(c/CREA.max*100)+'%');$('#tc').textContent=brl(c*CREA.p);$('#dc').disabled=c<=0;$('#ic').disabled=c>=CREA.max}
+  $('#sum').innerHTML=sumHTML();$('#bar').innerHTML=barHTML();
+}
+function setQty(k,v){var it=ITEMS.filter(function(i){return i.k===k})[0];S.qty[k]=Math.max(0,Math.min(it.max,v));S.touched=true;var e=$('#err');if(e)e.textContent='';updateCalc()}
+function setCrea(v){S.crea=Math.max(0,Math.min(CREA.max,v));S.touchedC=true;var e=$('#err');if(e)e.textContent='';updateCalc()}
+
+function validate(){
+  if(S.step===1){
+    ['nome','empresa'].forEach(function(k){});
+    if(!S.nome.trim())return {m:'Informe o nome do responsável.',f:'f-nome'};
+    if(!S.empresa.trim())return {m:'Informe o nome da empresa ou marca.',f:'f-emp'};
+    if(!S.seg)return {m:'Escolha o segmento de atuação.'};
+    if(S.seg==='outro'&&!S.segOutro.trim())return {m:'Descreva o seu segmento em poucas palavras.',f:'f-outro'};
+  }
+  if(S.step===2&&!S.des.length)return {m:'Marque pelo menos um desafio para gerar o diagnóstico.'};
+  if(S.step===3&&!S.svc.length)return {m:'Escolha pelo menos um serviço.'};
+  if(S.step===4&&total()<MIN)return {m:'O valor mínimo de projeto é '+brl(MIN)+'. Adicione itens ao escopo.'};
+  return null;
+}
+function toggle(arr,v){var i=arr.indexOf(v);if(i>-1)arr.splice(i,1);else arr.push(v)}
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,v=t.dataset.v;
+  if(a==='next'){var r=validate();if(r){var el=$('#err');el.textContent=r.m;if(r.f){var fl=document.getElementById(r.f);fl.classList.add('bad');fl.focus()}else el.scrollIntoView({block:'center',behavior:'smooth'});return}S.step=Math.min(5,S.step+1);render(true);return}
+  if(a==='back'){S.step=Math.max(1,S.step-1);render(true);return}
+  if(a==='seg'){S.seg=v;render(false);if(v==='outro'){var o=$('#f-outro');if(o)o.focus()}return}
+  if(a==='des'){toggle(S.des,v);render(false);return}
+  if(a==='svc'){var add=S.svc.indexOf(v)<0;toggle(S.svc,v);if(add&&v==='rebrand')S.scope.rebrand='full';render(false);return}
+  if(a==='scope'){var p=v.split(':');S.scope[p[0]]=p[1];render(false);return}
+  if(a==='preset'){var pr=PRESETS.filter(function(x){return x.id===v})[0];ITEMS.forEach(function(i){S.qty[i.k]=pr.q[i.k]});S.est=pr.est;S.touched=true;updateCalc();return}
+  if(a==='inc'||a==='dec'){setQty(v,S.qty[v]+(a==='inc'?1:-1));return}
+  if(a==='est'){S.est=!S.est;S.touched=true;updateCalc();return}
+  if(a==='cinc'||a==='cdec'){setCrea(S.crea+(a==='cinc'?1:-1));return}
+  if(a==='copy')copyText(buildMsg(false));
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.dataset.f){S[t.dataset.f]=t.value;t.classList.remove('bad');var er=$('#err');if(er)er.textContent=''}
+  else if(t.dataset.r==='crea')setCrea(+t.value);else if(t.dataset.r)setQty(t.dataset.r,+t.value);
+});
+function copyText(txt){
+  var b=$('#copy'),ok=function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar resumo do diagnóstico'},2200)};
+  var fb=function(){var ta=$('#raw');try{$('details.raw').open=true;ta.focus();ta.select();if(document.execCommand('copy'))ok();else b.textContent='Selecione o texto abaixo e copie'}catch(x){b.textContent='Selecione o texto abaixo e copie'}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else fb();
+}
+render(false);
+})();
+</script>
+
+</body></html>
